@@ -39,8 +39,8 @@ jobs:
         run: npm run audit:prod
 
       - name: Full audit report (informational)
-        run: npm audit
-        continue-on-error: true
+        run: |
+          npm audit || echo "::notice title=npm audit::Advisories in build-time packages only; see this log and DECISIONS.md #15. Shipped packages are gated in the previous step."
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps webkit chromium
