@@ -41,9 +41,13 @@ oxlint-tsgolint), Prettier. Node 24 LTS (`.nvmrc`). These are newer than most tr
 - `src/features/<area>/`: screens and flows.
 - `src/domain/`: pure rules (week number, streak, ladder, XP, …) with `*.test.ts` beside each.
 - `src/lib/`: feature-detected wrappers for browser APIs, each with a fallback.
-- `src/db/`: Dexie schema and versioned upgrades.
-- `src/content/`: original, typed, tagged content banks plus `STYLE.md`.
-- `src/ui/`: shared components.
+- `src/hooks/`: React hooks for the clock, the recorder, wake lock and object URLs.
+- `src/db/`: Dexie database (`db.ts`), row schemas (`schema.ts`, Zod; import its types only, so
+  Zod stays out of the main bundle), every write (`actions.ts`: XP, ladder, streak marks),
+  recordings, backups and hooks.
+- `src/content/`: original, typed, tagged content banks plus `STYLE.md`. Each big bank has a
+  `*.test.ts` that checks counts, ids, tags, typography and duplicates.
+- `src/ui/`: shared components (Slider, Chips, fields, Sheet, Carousel, BigTimer, TapCounter).
 
 ## Conventions
 
@@ -61,6 +65,10 @@ oxlint-tsgolint), Prettier. Node 24 LTS (`.nvmrc`). These are newer than most tr
 - Content is original wording only, with stable ids and tags (see `src/content/STYLE.md`).
 - Binary data (recordings) is stored as `ArrayBuffer`: Blob-in-IndexedDB fails in some WebKit builds.
 - Hash routing means `href="#something"` is a route. Use buttons for in-page jumps.
+- Writes go through `src/db/actions.ts` so XP and the ladder stay in step. Days are logical days
+  (`domain/dates.ts`: the day rolls over at 4 am).
+- New content: follow `src/content/STYLE.md` (typographic ’ “ ”, no straight quotes in strings),
+  append items with new ids, and run the bank's test.
 
 ## iOS behavior (verified Dec 2026)
 
@@ -79,6 +87,9 @@ oxlint-tsgolint), Prettier. Node 24 LTS (`.nvmrc`). These are newer than most tr
   `npm run e2e`.
 - Unit tests alias `virtual:pwa-register/react` to `src/test/pwa-register-stub.ts`.
 - E2E specs import helpers with an explicit `.ts` extension (`nodenext` resolution).
+- Every e2e test starts with `onboard(page)` from `e2e/helpers.ts` (the quickest setup path);
+  only the Device check is reachable before setup.
+- Unit tests that touch the database reset it with `db.delete({ disableAutoOpen: false })`.
 
 ## Phase workflow
 

@@ -27,12 +27,15 @@ Nothing changes until you tap, and updates never touch your data.
 
 ## Back up and restore
 
-Backups arrive in Phase 1:
+Everything lives on your phone, so back up about once a week (Today reminds you):
 
-- **Export:** ⚙ → Data → **Export backup**, then choose **Save to Files** → iCloud Drive.
-- **Restore:** ⚙ → Data → **Import**, then pick the file.
+- **Back up:** ⚙ → **Data and recordings** → **Back up now** → **Save backup**, then choose
+  **Save to Files** → iCloud Drive. Baseline recordings are always included; drill recordings are
+  optional.
+- **Restore:** ⚙ → **Data and recordings** → **Choose backup file**. You'll see what's in the file
+  before anything changes, and restoring replaces everything on the phone in one step.
 
-The backup contains your personal notes, so keep it somewhere private.
+The backup contains your personal notes and recordings, so keep it somewhere private.
 
 ## Edit content
 

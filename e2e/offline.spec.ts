@@ -1,12 +1,10 @@
 import { expect, test } from '@playwright/test'
-import { skipInstallGuide } from './helpers.ts'
+import { onboard } from './helpers.ts'
 
 // Runs in Chromium: Playwright only supports service workers there. Real-device airplane-mode
 // checks on the iPhone cover WebKit (see PROGRESS.md).
 test('the app reloads offline once the service worker has cached it', async ({ page, context }) => {
-  await skipInstallGuide(page)
-  await page.goto('./')
-  await expect(page.getByRole('heading', { level: 1, name: 'Today' })).toBeVisible()
+  await onboard(page)
 
   // The first visit installs the worker; it controls the page from the next load.
   await page.evaluate(async () => {

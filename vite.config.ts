@@ -94,6 +94,9 @@ export default defineConfig({
         // Only the app root falls back to index.html, so static files (like .ics) are never swallowed.
         navigateFallbackAllowlist: [/^\/social-reps\/(?:index\.html)?(?:\?.*)?$/],
         cleanupOutdatedCaches: true,
+        // Take control on first install, so the first session already works offline. Updates still
+        // wait for the Reload prompt (no skipWaiting).
+        clientsClaim: true,
       },
       devOptions: { enabled: false },
     }),

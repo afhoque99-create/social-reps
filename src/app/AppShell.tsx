@@ -1,5 +1,8 @@
 import { BookOpen, Mic, NotebookPen, Sun, TrendingUp, type LucideIcon } from 'lucide-react'
-import { Navigate, NavLink, Outlet } from 'react-router'
+import { useEffect } from 'react'
+import { Navigate, NavLink, Outlet, useLocation } from 'react-router'
+import { useSettings } from '../db/hooks'
+import { pruneRecordings } from '../db/recordings'
 import { shouldShowInstallGuide } from '../lib/platform'
 
 interface Tab {
@@ -20,8 +23,24 @@ function focusMain() {
   document.getElementById('main')?.focus()
 }
 
+/** The Device check works before setup, so it can be run on a fresh install. */
+const OPEN_BEFORE_SETUP: ReadonlySet<string> = new Set(['/settings/device-check'])
+
 export function AppShell() {
+  const settings = useSettings()
+  const { pathname } = useLocation()
+  const retentionDays = settings?.retentionDays
+
+  // Old drill recordings are cleared once per launch, per the retention setting.
+  useEffect(() => {
+    if (retentionDays !== undefined) void pruneRecordings(retentionDays)
+  }, [retentionDays])
+
   if (shouldShowInstallGuide()) return <Navigate to="/install" replace />
+  if (settings === undefined) return <div className="min-h-dvh" />
+  if (settings?.onboardedAt === undefined && !OPEN_BEFORE_SETUP.has(pathname)) {
+    return <Navigate to="/welcome" replace />
+  }
 
   return (
     <div className="min-h-dvh md:flex">

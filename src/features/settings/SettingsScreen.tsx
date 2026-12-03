@@ -1,10 +1,11 @@
-import { ChevronRight, ShieldCheck, Stethoscope } from 'lucide-react'
+import { ChevronRight, HardDrive, ShieldCheck, Stethoscope } from 'lucide-react'
 import { Link } from 'react-router'
 import { usePrefs } from '../../app/usePrefs'
 import { setPrefs, type TextSizePref, type ThemePref } from '../../lib/prefs'
 import { Card } from '../../ui/Card'
 import { ChoiceGroup, type Choice } from '../../ui/ChoiceGroup'
 import { Screen } from '../../ui/Screen'
+import { ProfileCard } from './ProfileCard'
 
 const THEME_CHOICES: readonly Choice<ThemePref>[] = [
   { value: 'system', label: 'Match iPhone' },
@@ -27,6 +28,22 @@ export function SettingsScreen() {
 
   return (
     <Screen title="Settings" back={{ to: '/today', label: 'Today' }}>
+      <ProfileCard />
+
+      <Card className="p-0">
+        <Link
+          to="/settings/data"
+          className="tap flex items-center gap-3 rounded-2xl p-4 hover:bg-surface-2"
+        >
+          <HardDrive aria-hidden="true" className="text-accent" size={24} />
+          <span className="flex-1">
+            <span className="block font-semibold">Data and recordings</span>
+            <span className="block text-ink-muted">Back up, restore, storage and recordings.</span>
+          </span>
+          <ChevronRight aria-hidden="true" className="text-ink-muted" size={20} />
+        </Link>
+      </Card>
+
       <Card className="space-y-5">
         <h2 className="text-lg font-semibold">Appearance</h2>
         <ChoiceGroup
