@@ -1,0 +1,52 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "react", "jsx-a11y", "unicorn", "oxc", "import", "promise"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "env": {
+    "browser": true,
+    "es2024": true
+  },
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "warn",
+    "react/react-in-jsx-scope": "off",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/switch-exhaustiveness-check": "error",
+    "no-console": ["warn", { "allow": ["warn", "error"] }],
+    "no-underscore-dangle": [
+      "warn",
+      { "allow": ["__APP_VERSION__", "__BUILD_ID__", "__BUILT_AT__"] }
+    ],
+    "import/no-unassigned-import": [
+      "warn",
+      { "allow": ["**/*.css", "fake-indexeddb/auto", "@testing-library/jest-dom/vitest"] }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["scripts/**", "e2e/**", "*.config.ts"],
+      "env": { "node": true },
+      "rules": { "no-console": "off", "typescript/no-unsafe-type-assertion": "off" }
+    },
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx", "src/test/**"],
+      "plugins": ["vitest"],
+      "rules": { "typescript/no-unsafe-type-assertion": "off" }
+    }
+  ],
+  "ignorePatterns": [
+    "dist/**",
+    "dev-dist/**",
+    "coverage/**",
+    "playwright-report/**",
+    "test-results/**"
+  ]
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Social Reps">
+  <rect width="512" height="512" fill="#0f766e"/>
+  <path fill="#ffffff" d="M172 124h168a56 56 0 0 1 56 56v98a56 56 0 0 1-56 56H238l-74 58 10-58h-2a56 56 0 0 1-56-56v-98a56 56 0 0 1 56-56z"/>
+  <rect x="180" y="250" width="40" height="52" rx="10" fill="#0f766e"/>
+  <rect x="236" y="214" width="40" height="88" rx="10" fill="#0f766e"/>
+  <rect x="292" y="176" width="40" height="126" rx="10" fill="#0f766e"/>
+</svg>

@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+
+/*
+  Color tokens use light-dark(): the system theme applies from the first paint (no JS needed),
+  and an explicit choice in Settings sets data-theme on <html>, which flips color-scheme.
+*/
+:root {
+  color-scheme: light dark;
+  --canvas: light-dark(#f6f5f1, #101214);
+  --surface: light-dark(#ffffff, #1a1d21);
+  --surface-2: light-dark(#ecebe5, #23272c);
+  --ink: light-dark(#1c1b19, #ecebe7);
+  --ink-muted: light-dark(#5b5953, #a7a59f);
+  --line: light-dark(#dcd9cf, #30353b);
+  --accent: light-dark(#0f766e, #2dd4bf);
+  --accent-strong: light-dark(#115e59, #5eead4);
+  --on-accent: light-dark(#ffffff, #042f2b);
+  --accent-soft: light-dark(#d4eee8, #12332f);
+  --danger: light-dark(#b42318, #ff8a7a);
+  --success: light-dark(#1d7a3a, #6fdc8c);
+  --warning: light-dark(#8a5a00, #f5c451);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --font-sans:
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+}
+
+/* `dark:` follows an explicit choice first, otherwise the system. */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme='light']), :root:not([data-theme='light']) *) {
+      @slot;
+    }
+  }
+}
+
+/* Safe areas: Dynamic Island, home indicator and landscape notches. */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility px-safe {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+/* Minimum touch target (Apple HIG: 44 pt), independent of the text size. */
+@utility tap {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@layer base {
+  html {
+    /* iOS Dynamic Type: the root size follows Settings › Accessibility › Larger Text. */
+    font: -apple-system-body;
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  html[data-text-size='small'] {
+    font-size: 15px;
+  }
+
+  html[data-text-size='medium'] {
+    font-size: 17px;
+  }
+
+  html[data-text-size='large'] {
+    font-size: 19px;
+  }
+
+  html[data-text-size='xlarge'] {
+    font-size: 22px;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--canvas);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  /* 16 px or larger, so iOS never zooms when a field gets focus. */
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1rem);
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

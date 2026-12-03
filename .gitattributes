@@ -1,0 +1,17 @@
+# Normalize line endings so Windows and CI (Linux) agree
+* text=auto eol=lf
+
+# Calendar files must use CRLF (RFC 5545)
+*.ics text eol=crlf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.gif binary
+*.mp4 binary
+*.m4a binary
+*.webm binary
+*.woff2 binary
